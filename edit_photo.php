@@ -15,14 +15,10 @@ if(isset($_POST['id'])){
         $filename=time() . rand(100000,999999);
         $tmp=explode(".",$_FILES['img']['name']);
         $subname=".".$tmp[count($tmp)-1];
-
         move_uploaded_file($_FILES['img']['tmp_name'],"./imgs/".$filename.$subname);
         unlink("./imgs/{$photo['img']}");
-
         $photo['img']=$filename.$subname;
-        
     }
-        
         $photo['desc']=$_POST['desc'];
         update('photos',$photo);
         to("manage.php");
