@@ -1,4 +1,4 @@
-<?php 
+<?php
 include_once 'db.php';
 if(!isset($_GET['id'])){
     echo "請循正確方式查看本頁";
@@ -24,30 +24,64 @@ if(isset($_POST['id'])){
         to("manage.php");
 }
 
+$photo=find('photos',$_GET['id']);
 ?>
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hant">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>更換圖片</title>
+    <title>編輯圖片</title>
+    <link rel="stylesheet" href="album.css">
 </head>
 <body>
-<?php
-$photo=find('photos',$_GET['id']);
+<?php $active = 'manage'; include "photo_nav.php"; ?>
 
-?>
-
-
-<form action="?id=<?= $_GET['id'] ?>" method="post" enctype="multipart/form-data">
-    <div>
-        <img src="./imgs/<?= $photo['img'] ?>" style="width:300px">
+<main class="container narrow">
+    <div class="page-head">
+        <div>
+            <h1 class="page-title">編輯圖片</h1>
+            <p class="page-sub">可修改描述文字,若要一併更換圖片請選擇新檔案(不選則保留原圖)</p>
+        </div>
     </div>
-    <div><input type="file" name="img" id="img" value="<?= $photo['img'] ?>"></div>
-    <div><input type="text" name="desc" id="desc" value="<?= $photo['desc'] ?>"></div>
-    <div><input type="hidden" name="id"  value="<?= $photo['id'] ?>"></div>
-    <div><input type="submit" value="上傳"></div>
-</form>
+
+    <form action="?id=<?= $_GET['id'] ?>" method="post" enctype="multipart/form-data" class="card">
+        <div class="form-group">
+            <span class="form-label">目前圖片</span>
+            <div class="current-photo">
+                <img src="./imgs/<?= rawurlencode($photo['img']) ?>" alt="目前圖片">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="img">更換圖片 <span class="form-hint">(選填)</span></label>
+            <label class="dropzone">
+                <input type="file" name="img" id="img" accept="image/*">
+                <div class="dropzone-placeholder">
+                    <div class="dropzone-icon">🔄</div>
+                    <div class="dropzone-text"><strong>點擊選擇</strong> 或將新圖片拖曳到這裡</div>
+                </div>
+                <img class="preview" alt="預覽">
+                <div class="file-name"></div>
+            </label>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="desc">圖片描述</label>
+            <input type="text" name="desc" id="desc" class="input"
+                   value="<?= htmlspecialchars($photo['desc'] ?? '', ENT_QUOTES) ?>"
+                   placeholder="為這張照片寫點什麼…">
+        </div>
+
+        <input type="hidden" name="id" value="<?= $photo['id'] ?>">
+
+        <div class="form-actions">
+            <a href="manage.php" class="btn">取消</a>
+            <input type="submit" value="儲存變更" class="btn btn-primary">
+        </div>
+    </form>
+</main>
+
+<script src="album.js"></script>
 </body>
 </html>
