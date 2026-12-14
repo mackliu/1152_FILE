@@ -39,7 +39,7 @@ foreach($photos as $photo){
     echo    "</td>";
     echo "<td>";
     echo "<a href='update_photo.php?id={$photo['id']}'>更換圖片</a>";
-    echo "<a href=''>編輯</a>";
+    echo "<a href='edit_photo.php?id={$photo['id']}'>編輯</a>";
     echo "<a href=''>刪除</a>";
     echo "</td>";
     echo "</tr>"; 
