@@ -21,12 +21,26 @@
 <h1 class="header">檔案管理練習</h1>
 <!----建立上傳檔案表單及相關的檔案資訊存入資料表機制----->
 
-
+<a href="upload.php">上傳圖片</a>
 
 
 
 <!----透過資料表來顯示檔案的資訊，並可對檔案執行更新或刪除的工作----->
-
+<?php include_once "db.php";
+$photos=all('photos');
+echo "<table id='photos'>";
+foreach($photos as $photo){
+    echo "<tr>";
+    echo    "<td>";
+    echo        "<img src='./imgs/{$photo['img']}' style='width:250px'>";
+    echo    "</td>";
+    echo    "<td>";
+    echo        $photo['desc'];
+    echo    "</td>";
+    echo "</tr>"; 
+}
+echo "</table>";
+?>
 
 
 

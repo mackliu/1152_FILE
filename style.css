@@ -30,3 +30,15 @@
     text-align: center;
     font-size:32px;
 }
+
+#photos{
+    border-collapse: collapse;
+    width:80%;
+    margin:20px auto;
+    border:3px double lightseagreen;
+
+}
+#photos td{
+    border:1px solid lightskyblue;
+    padding:5px 10px;
+}

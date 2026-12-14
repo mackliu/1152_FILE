@@ -5,6 +5,7 @@
  * 3.搬移檔案
  * 4.顯示檔案列表
  */
+include_once "db.php";
 
 if(isset($_FILES['img'])){
     if(!empty($_FILES['img']['tmp_name'])){
@@ -15,7 +16,13 @@ if(isset($_FILES['img'])){
         $subname=".".$tmp[count($tmp)-1];
 
         move_uploaded_file($_FILES['img']['tmp_name'],"./imgs/".$filename.$subname);
+
+
+        insert('photos',['img'=>$filename.$subname,'desc'=>$_POST['desc']]);
+
+        to("manage.php");
     }
+
 }
 
 
@@ -39,10 +46,7 @@ if(isset($_FILES['img'])){
 </form>
 
 
-
-
 <!----建立一個連結來查看上傳後的圖檔---->  
-<img src="<?= "./imgs/".$filename.$subname; ?>" alt="">
-<div><?= $_POST['desc']??''; ?></div>
+
 </body>
 </html>
