@@ -9,9 +9,19 @@ if(!isset($_GET['id'])){
 if(isset($_FILES['img'])){
     if(!empty($_FILES['img']['tmp_name'])){
         //echo $_FILES['img']['tmp_name'];
-       
-        move_uploaded_file($_FILES['img']['tmp_name'],"./imgs/".$_POST['filename']);
-        
+        //move_uploaded_file($_FILES['img']['tmp_name'],"./imgs/".$_FILES['img']['name']);
+        $filename=time() . rand(100000,999999);
+        $tmp=explode(".",$_FILES['img']['name']);
+        $subname=".".$tmp[count($tmp)-1];
+
+        move_uploaded_file($_FILES['img']['tmp_name'],"./imgs/".$filename.$subname);
+        $photo=find("photos",$_POST['id']);
+        unlink("./imgs/{$photo['img']}");
+
+        $photo['img']=$filename.$subname;
+
+        update('photos',$photo);
+
         to("manage.php");
     }
 
@@ -38,7 +48,7 @@ $photo=find('photos',$_GET['id']);
         <img src="./imgs/<?= $photo['img'] ?>" style="width:300px">
     </div>
     <div><input type="file" name="img" id="img"></div>
-    <div><input type="hidden" name="filename"  value="<?= $photo['img'] ?>"></div>
+    <div><input type="hidden" name="id"  value="<?= $photo['id'] ?>"></div>
     <div><input type="submit" value="上傳"></div>
 </form>
 </body>
