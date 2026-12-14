@@ -51,7 +51,7 @@ function find($table,...$arg){
         $sql .= $arg[1];
     }
 
-    echo $sql;
+    //echo $sql;
    return $pdo->query($sql)->fetch(PDO::FETCH_ASSOC);
 }
 
@@ -92,7 +92,7 @@ function del($table,...$arg){
             $sql .= " WHERE `id`='$arg[0]'";
         }
     }
-    echo $sql;
+   // echo $sql;
    return $pdo->exec($sql);
 }
 
@@ -107,7 +107,7 @@ function insert($table,$array){
     $cols=array_keys($array);
     $sql.="(`".join("`, `",$cols)."`)";
     $sql.=" VALUES('".join("', '",$array)."') ";
-    echo $sql;
+   // echo $sql;
     $pdo->exec($sql);
 }
 

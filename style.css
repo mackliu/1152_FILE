@@ -42,3 +42,14 @@
     border:1px solid lightskyblue;
     padding:5px 10px;
 }
+
+#photos a{
+    display:inline-block;
+    margin:5px;
+    padding:3px 6px;
+    border:1px solid #aaa;
+    border-radius:10px;
+}
+#photos a:hover{
+    background-color: bisque;
+}
